@@ -1,5 +1,24 @@
 # Changelog
 
+## [2026.3.8](https://github.com/jdx/mise/compare/v2026.3.7..v2026.3.8) - 2026-03-11
+
+### 📦 Aqua Registry Updates
+
+#### New Packages (1)
+
+- [`raaymax/lazytail`](https://github.com/raaymax/lazytail)
+
+#### Updated Packages (8)
+
+- [`caarlos0/fork-cleaner`](https://github.com/caarlos0/fork-cleaner)
+- [`containerd/containerd`](https://github.com/containerd/containerd)
+- [`containerd/containerd/static`](https://github.com/containerd/containerd/static)
+- [`hellux/jotdown`](https://github.com/hellux/jotdown)
+- [`suzuki-shunsuke/cmdx`](https://github.com/suzuki-shunsuke/cmdx)
+- [`suzuki-shunsuke/ghir`](https://github.com/suzuki-shunsuke/ghir)
+- [`tmknom/actdocs`](https://github.com/tmknom/actdocs)
+- [`twpayne/chezmoi`](https://github.com/twpayne/chezmoi)
+
 ## [2026.3.7](https://github.com/jdx/mise/compare/v2026.3.6..v2026.3.7) - 2026-03-10
 
 ### 🐛 Bug Fixes
