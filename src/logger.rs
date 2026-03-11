@@ -26,7 +26,17 @@ impl log::Log for Logger {
     fn log(&self, record: &Record) {
         let term_level = *self.term_level.lock().unwrap();
         let will_log_file = record.level() <= self.file_level && self.log_file.is_some();
-        let will_log_term = record.level() <= term_level;
+        let mut will_log_term = record.level() <= term_level;
+
+        // Suppress noisy INFO-level messages from rattler crates (conda backend dependency).
+        // These emit tracing spans like "get_or_create_subdir; platform=..." at INFO level
+        // via the tracing-log bridge. Only show them at DEBUG or TRACE verbosity.
+        if record.level() == Level::Info
+            && term_level < LevelFilter::Debug
+            && record.target().starts_with("rattler")
+        {
+            will_log_term = false;
+        }
 
         if !will_log_file && !will_log_term {
             return;
